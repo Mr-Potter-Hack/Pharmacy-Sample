@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Stock Studio — UP Pharmacy Disclosure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css?v=5" />
+  <style>
+    /* Ensure [hidden] always overrides flex/grid rules cleanly */
+    [hidden] { display: none !important; }
+
+    /* Minimal page-specific layout helpers complementing styles.css */
+    .admin-gate-card.wide { max-width: 520px; text-align: left; }
+    .admin-gate-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .admin-gate-header .admin-gate-icon { margin: 0; flex-shrink: 0; }
+    .admin-gate-header h1 { margin: 2px 0 2px; }
+    .admin-gate-header p { margin: 0; }
+    .gate-divider {
+      display: flex; align-items: center; gap: 10px; margin: 18px 0 14px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-muted);
+    }
+    .gate-divider::before, .gate-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .gate-input-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .gate-input-row .input { flex: 1 1 200px; }
+    .btn-block { width: 100%; }
+    .btn-link {
+      background: transparent; border: 0; padding: 0; color: var(--teal-800);
+      font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+    }
+    .btn-link:hover { color: var(--teal-600); }
+    .mode-switch {
+      display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; margin-bottom: 14px;
+      border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border);
+    }
+    @media (min-width: 720px) { .mode-switch { flex-direction: row; gap: 18px; } }
+    .mode-option { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+    .table-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px 14px; margin-bottom: 10px;
+    }
+    .search-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 320px; }
+    .search-group .input { flex: 1 1 220px; }
+    .search-group .select { flex: 0 1 160px; width: auto; }
+    .profile-layout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 960px) { .profile-layout { grid-template-columns: minmax(0, 1.85fr) minmax(270px, 0.85fr); } }
+    .qr-preview-card { position: sticky; top: calc(var(--header-h) + 14px); text-align: center; }
+    .admin-qr-box {
+      width: 210px; height: 210px; margin: 14px auto 10px; padding: 10px;
+      border-radius: var(--r-md); background: #FFFFFF; border: 2px solid var(--teal-900);
+      display: grid; place-items: center; box-shadow: var(--shadow-xs);
+    }
+    .admin-qr-box svg { width: 100%; height: 100%; }
+    .admin-qr-url {
+      margin: 0 0 10px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
+      color: var(--teal-900); word-break: break-all;
+    }
+    .time-pair { display: flex; align-items: center; gap: 6px; }
+    .time-pair .input { text-align: center; }
+    .section-divider {
+      margin: 22px 0 14px; padding-top: 16px; border-top: 1px dashed var(--border-strong);
+      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal-800);
+    }
+    .preview-wrap { margin-top: 16px; }
+    .preview-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px;
+    }
+    .map-summary {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px;
+      font-size: 12.5px; color: var(--ink-2);
+    }
+    .map-chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+      border-radius: var(--r-pill); background: var(--teal-50); border: 1px solid var(--teal-100);
+      color: var(--teal-900); font-family: var(--font-mono); font-size: 11.5px;
+    }
+    .num-col { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .actions-col { text-align: right; white-space: nowrap; }
+    .row-actions { display: inline-flex; align-items: center; gap: 6px; }
+    .med-cell-name { font-weight: 700; color: var(--ink); }
+    .med-cell-salt { font-size: 12.2px; color: var(--ink-muted); }
+    .muted-small { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+    .empty-cell { text-align: center; padding: 28px 16px !important; color: var(--ink-muted); }
+    .masked-ref {
+      padding: 2px 7px; border-radius: 6px; background: var(--surface-2);
+      border: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    }
+    .kyc-banner {
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px 15px; margin-bottom: 18px;
+      border-radius: var(--r-md); background: #FFF0F2; border: 1px solid #F6C6CF;
+      color: #82182B; font-size: 13px; line-height: 1.5;
+    }
+    .kyc-banner svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+    .aadhaar-warn {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 8px 10px; margin-top: 4px; border-radius: var(--r-sm);
+      background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-fg);
+      font-size: 12px; font-weight: 600;
+    }
+    .checkbox-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+    .photo-preview-row { display: flex; align-items: center; gap: 12px; }
+    .photo-preview-row .input { flex: 1; }
+    .admin-header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-ghost-danger { color: var(--err-fg); }
+    .btn-ghost-danger:hover:not(:disabled) { background: var(--err-bg); color: var(--err-fg); }
+    .toast.is-leaving { opacity: 0; transform: translateY(6px); transition: opacity 0.22s ease, transform 0.22s ease; }
+    .admin-footer-bar {
+      margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12.2px; color: var(--ink-muted); line-height: 1.5;
+    }
+    .header-actions-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    @media (max-width: 720px) {
+      .site-header .header-inner { flex-wrap: wrap; }
+      .header-actions-wrap { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+  <script src="./js/qr.js?v=5" defer></script>
+  <script src="./js/admin.js?v=5" defer></script>
+</head>
+<body class="admin-layout">
+
+  <!-- Phase 1 Demo Lock Screen (Zero hardcoded secrets/passwords/tokens) -->
+  <section id="admin-gate" class="admin-gate" aria-labelledby="gate-title">
+    <div class="admin-gate-card wide">
+      <div class="admin-gate-header">
+        <div class="admin-gate-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="updated-badge">Phase 1 · Static Demo</span>
+          <h1 id="gate-title">Admin Stock Studio</h1>
+          <p lang="hi">मेडिकल स्टोर स्टॉक एवं प्रकटीकरण प्रबंधन</p>
+        </div>
+      </div>
+
+      <div class="admin-gate-note" style="margin-top:0; margin-bottom:18px;">
+        <strong>Local Browser Demo (Zero Hardcoded Secrets):</strong> Phase 1 runs locally in your browser using <code>localStorage</code> and downloadable <code>demo.json</code>. <strong>No passwords, API keys, or admin tokens</strong> exist in HTML or JS.<br /><br />
+        <strong>Phase 2 Production:</strong> Protects <code>POST /api/publish</code> using a Cloudflare Pages environment secret token before updating D1 via <code>db.batch()</code>.
+      </div>
+
+      <button id="btn-enter-demo" type="button" class="btn btn-primary btn-block">
+        Enter Interactive Demo
+        <span aria-hidden="true">→</span>
+      </button>
+      <p class="field-hint" style="text-align:center; margin:8px 0 0;">Quick one-click entry for pitching directly to local shopkeepers on mobile.</p>
+
+      <div class="gate-divider"><span>OR LOCAL SESSION PASSPHRASE</span></div>
+
+      <form id="gate-passphrase-form" class="admin-gate-form" autocomplete="off">
+        <div class="field">
+          <label for="gate-passphrase-input" id="gate-passphrase-label">
+            Set a temporary session passphrase (stored ONLY as a Web Crypto SHA-256 hex digest in <code>sessionStorage</code>)
+          </label>
+          <div class="gate-input-row">
+            <input
+              id="gate-passphrase-input"
+              class="input"
+              type="password"
+              minlength="4"
+              placeholder="Enter passphrase (min 4 characters)"
+              required
+            />
+            <button id="btn-gate-passphrase" type="submit" class="btn btn-secondary">
+              Set &amp; Unlock
+            </button>
+          </div>
+          <p id="gate-passphrase-status" class="field-hint" style="margin:2px 0 0;" role="status"></p>
+          <button id="btn-clear-session-hash" type="button" class="btn-link" hidden style="align-self:flex-start;">
+            Clear saved session lock
+          </button>
+        </div>
+      </form>
+
+      <div class="admin-gate-note">
+        Built to match reported UP FSDA requirements (Circular cited as <span class="compliance-ref">FSDA/OC/2026-27/3208</span>, dated 1 Oct 2026, reported in force from 1 Nov 2026; confirm district-specific expectations with your Drug Inspector).
+        <div style="margin-top:8px;">
+          <a href="./index.html" class="btn-link">← Back to Public Disclosure Site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Admin Shell (Unlocked) -->
+  <div id="admin-shell-wrapper" hidden>
+
+    <!-- Sticky Site Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./admin.html" class="brand-mini" aria-label="Admin Stock Studio">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Admin Stock Studio</span>
+            <span id="header-shop-subtitle" class="brand-subtitle">Loading shop profile…</span>
+          </div>
+        </a>
+
+        <div class="header-actions header-actions-wrap">
+          <span id="ist-clock-badge" class="updated-badge mono-num" title="Current India Standard Time">--:--:-- IST</span>
+          <span id="unsaved-pill" class="unsaved-pill" hidden>Unsaved Changes</span>
+          <a href="./index.html" class="btn btn-ghost btn-sm">View Public Site →</a>
+          <button id="btn-download-json" type="button" class="btn btn-secondary btn-sm">Download <code>demo.json</code></button>
+          <button id="btn-publish" type="button" class="btn btn-primary btn-sm">Publish to Live Preview</button>
+          <button id="btn-lock-admin" type="button" class="btn btn-ghost btn-sm" title="Return to lock screen">Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-shell">
+
+      <!-- Top Meta Bar -->
+      <div class="admin-topbar">
+        <div class="admin-topbar-left">
+          <span id="last-updated-badge" class="updated-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="last-updated-text">Last Updated: —</span>
+          </span>
+          <span id="storage-source-badge" class="count-pill">Source: demo.json</span>
+          <span class="advisory-badge">Recommended: update once a week (you can fix mistakes anytime)</span>
+          <span id="daily-cap-badge" class="cap-pill">Today: 0/2 bulk uploads</span>
+        </div>
+        <div class="admin-topbar-right">
+          <button id="btn-reset-sample" type="button" class="btn btn-danger btn-xs">Reset to Original Sample</button>
+        </div>
+      </div>
+
+      <!-- KPI Stat Row -->
+      <section class="stat-row" aria-label="Stock summary metrics">
+        <article class="kpi-card">
+          <div class="kpi-label"><span class="status-dot total"></span>Total Medicines · कुल</div>
+          <div id="kpi-total" class="kpi-value">0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span class="status-dot ok"></span>In Stock · उपलब्ध</div>
+          <div id="kpi-in-stock" class="kpi-value ok">0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span class="status-dot low"></span>Low Stock · कम</div>
+          <div id="kpi-low-stock" class="kpi-value warn">0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span class="status-dot out"></span>Out of Stock · समाप्त</div>
+          <div id="kpi-out-stock" class="kpi-value err">0</div>
+        </article>
+      </section>
+
+      <!-- Tabs Navigation (5 Tabs) -->
+      <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="admin-tab active" role="tab" aria-selected="true" aria-controls="panel-stock" data-tab="stock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          Medicine Stock
+        </button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" aria-controls="panel-paste" data-tab="paste">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          Bulk CSV / JSON Paste
+        </button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" aria-controls="panel-upload" data-tab="upload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload ERP / CSV Export
+        </button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" aria-controls="panel-profile" data-tab="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Shop &amp; Pharmacist Profile
+        </button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" aria-controls="panel-kyc" data-tab="kyc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Supplier KYC <span class="badge-private">Private · Dec 10</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: MEDICINE STOCK (Read-Only Viewer + Exports; updates via Bulk Paste / ERP Upload) -->
+      <section id="panel-stock" class="tab-panel" role="tabpanel">
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div>
+              <h2 class="panel-card-title">Current Medicine Stock (Bulk-Managed)</h2>
+              <p class="panel-card-sub">Single-medicine add/edit/delete is disabled to keep inventory synced with your pharmacy billing software. Use <strong>Bulk CSV / JSON Paste</strong> or <strong>Upload ERP / CSV Export</strong> for diff-based updates (max 5,000 rows per file).</p>
+            </div>
+            <div class="header-actions-wrap">
+              <button id="btn-jump-paste" type="button" class="btn btn-secondary btn-sm">Paste CSV / JSON</button>
+              <button id="btn-jump-upload" type="button" class="btn btn-primary btn-sm">Upload ERP Export</button>
+            </div>
+          </div>
+
+          <div class="export-bar" aria-label="Export current stock list">
+            <span class="export-bar-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Stock:
+            </span>
+            <div class="export-group">
+              <button id="btn-export-stock-excel" type="button" class="btn btn-secondary btn-sm" title="Opens natively in Microsoft Excel & LibreOffice Calc">Download Excel (.xls)</button>
+              <button id="btn-export-stock-csv" type="button" class="btn btn-secondary btn-sm" title="Standard UTF-8 BOM CSV for Excel, Google Sheets, Marg, Vyapar, Tally">Download CSV</button>
+              <button id="btn-export-stock-json" type="button" class="btn btn-secondary btn-sm" title="Clean JSON array for backups or API tools">Download JSON</button>
+            </div>
+          </div>
+
+          <div class="table-toolbar">
+            <div class="search-group">
+              <input id="stock-search" class="input" type="search" placeholder="Search brand, salt, or manufacturer…" aria-label="Search medicines" />
+              <select id="stock-filter-status" class="select" aria-label="Filter by stock status">
+                <option value="ALL">All Statuses</option>
+                <option value="In Stock">In Stock</option>
+                <option value="Low Stock">Low Stock</option>
+                <option value="Out of Stock">Out of Stock</option>
+              </select>
+            </div>
+            <span id="stock-count-label" class="count-pill">0 shown</span>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Brand &amp; Generic / Salt</th>
+                  <th>Pack</th>
+                  <th>Sch.</th>
+                  <th>Status</th>
+                  <th>Manufacturer</th>
+                  <th class="num-col">PTR (₹)</th>
+                  <th class="num-col">PTC (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="stock-table-body">
+                <tr><td colspan="7" class="empty-cell">Loading medicines…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BULK CSV / JSON PASTE -->
+      <section id="panel-paste" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div>
+              <h2 class="panel-card-title">Bulk CSV / JSON Paste</h2>
+              <p class="panel-card-sub">Paste AI-cleaned CSV or JSON lists for fast weekly updates. Private customer/invoice columns are automatically stripped before staging.</p>
+            </div>
+            <div class="header-actions-wrap">
+              <button id="btn-load-sample-csv" type="button" class="btn btn-secondary btn-sm">Load Sample CSV</button>
+              <button id="btn-load-sample-json" type="button" class="btn btn-secondary btn-sm">Load Sample JSON</button>
+            </div>
+          </div>
+
+          <div class="mode-switch" role="radiogroup" aria-label="Bulk import mode">
+            <label class="mode-option">
+              <input type="radio" name="paste-mode" value="merge" checked />
+              <span><strong>Merge / Update by name</strong> — updates matching names &amp; adds new rows</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="paste-mode" value="replace" />
+              <span><strong>Replace entire stock</strong> — clears current list &amp; replaces with staged rows</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="paste-input">Paste CSV (with header row) or JSON array</label>
+            <textarea
+              id="paste-input"
+              class="textarea"
+              rows="9"
+              placeholder='medicine_name,salt,pack,schedule,status,manufacturer,ptr,ptc&#10;Dolo 650,Paracetamol 650 mg,Strip of 15,OTC,In Stock,Micro Labs Ltd,22.80,30.50'
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button id="btn-parse-paste" type="button" class="btn btn-primary">Parse &amp; Preview</button>
+            <button id="btn-clear-paste" type="button" class="btn btn-ghost">Clear</button>
+          </div>
+
+          <div id="paste-strip-alert" class="strip-alert warn" hidden></div>
+
+          <div id="paste-preview-wrap" class="preview-wrap" hidden>
+            <div class="preview-header">
+              <strong id="paste-preview-count">0 rows staged</strong>
+              <button id="btn-import-paste" type="button" class="btn btn-primary btn-sm">Apply Diff &amp; Stage</button>
+            </div>
+            <div id="paste-diff-summary" class="diff-banner" hidden></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Brand Name</th>
+                    <th>Generic / Salt</th>
+                    <th>Pack</th>
+                    <th>Sch.</th>
+                    <th>Status</th>
+                    <th>Manufacturer</th>
+                    <th class="num-col">PTR (₹)</th>
+                    <th class="num-col">PTC (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="paste-preview-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: UPLOAD ERP / CSV EXPORT -->
+      <section id="panel-upload" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div>
+              <h2 class="panel-card-title">Upload ERP / CSV Export</h2>
+              <p class="panel-card-sub">Works with weekly exports from <strong>Marg ERP</strong> (<code>Stocks → Current Stock</code>), <strong>Vyapar</strong>, <strong>Busy</strong>, and <strong>Tally</strong>. Tip: Save <code>.xlsx</code> spreadsheets as <code>.csv</code> first for zero-server Phase 1 browser parsing.</p>
+            </div>
+          </div>
+
+          <div class="mode-switch" role="radiogroup" aria-label="ERP import mode">
+            <label class="mode-option">
+              <input type="radio" name="upload-mode" value="merge" checked />
+              <span><strong>Merge / Update by name</strong></span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="upload-mode" value="replace" />
+              <span><strong>Replace entire stock</strong></span>
+            </label>
+          </div>
+
+          <div id="erp-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop CSV, TSV, or TXT file here or click to browse">
+            <input id="erp-file-input" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden />
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="dropzone-title">Drag &amp; drop your ERP CSV export here</p>
+            <p class="dropzone-sub">or click to choose a <code>.csv</code>, <code>.tsv</code>, or <code>.txt</code> file. Automatic Privacy Column Stripper removes patient, customer, mobile, Aadhaar, PAN, invoice, bill, Rx, doctor, GSTIN, email, &amp; address columns BEFORE staging.</p>
+          </div>
+
+          <div id="upload-file-meta" class="strip-alert" hidden></div>
+          <div id="upload-strip-alert" class="strip-alert warn" hidden></div>
+          <div id="upload-map-summary" class="map-summary" hidden></div>
+
+          <div id="upload-preview-wrap" class="preview-wrap" hidden>
+            <div class="preview-header">
+              <strong id="upload-preview-count">0 rows mapped</strong>
+              <div class="header-actions-wrap">
+                <button id="btn-clear-upload" type="button" class="btn btn-ghost btn-sm">Discard</button>
+                <button id="btn-import-upload" type="button" class="btn btn-primary btn-sm">Apply Diff &amp; Stage</button>
+              </div>
+            </div>
+            <div id="upload-diff-summary" class="diff-banner" hidden></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Brand Name</th>
+                    <th>Generic / Salt</th>
+                    <th>Status (from Qty/Status)</th>
+                    <th>Manufacturer</th>
+                    <th class="num-col">PTR (₹)</th>
+                    <th class="num-col">PTC (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="upload-preview-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SHOP & PHARMACIST PROFILE -->
+      <section id="panel-profile" class="tab-panel" role="tabpanel" hidden>
+        <div class="profile-layout">
+          <form id="profile-form" class="panel-card" autocomplete="off">
+            <div class="panel-card-head">
+              <div>
+                <h2 class="panel-card-title">Shop Identity &amp; Drug Licence Details</h2>
+                <p class="panel-card-sub">Registered shop name must exactly match the UP Drug Licence certificate (Form 20 / Form 21).</p>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Save Profile Changes</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="prof-shop-name">Shop Name (English) *</label>
+                <input id="prof-shop-name" class="input" type="text" required />
+              </div>
+              <div class="field">
+                <label for="prof-shop-name-hi">Shop Name (Hindi)</label>
+                <input id="prof-shop-name-hi" class="input" type="text" lang="hi" />
+              </div>
+              <div class="field">
+                <label for="prof-tagline">Tagline (English)</label>
+                <input id="prof-tagline" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label for="prof-tagline-hi">Tagline (Hindi)</label>
+                <input id="prof-tagline-hi" class="input" type="text" lang="hi" />
+              </div>
+              <div class="field span-2">
+                <label for="prof-domain">Permanent Custom Domain (for counter QR standee)</label>
+                <input id="prof-domain" class="input" type="text" placeholder="e.g. shribalajimedical.in" />
+                <div id="domain-warning" class="strip-alert warn" style="margin-top:6px;" hidden>
+                  <span><strong>Warning:</strong> Do NOT print temporary <code>.pages.dev</code> or preview URLs on laminated QR standees! Attach a permanent custom domain first.</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="prof-licence-holder">Licence Holder / Proprietor</label>
+                <input id="prof-licence-holder" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label for="prof-licence-valid">Licence Valid Upto</label>
+                <input id="prof-licence-valid" class="input" type="text" placeholder="31 Dec 2029" />
+              </div>
+              <div class="field">
+                <label for="prof-licence-20">Drug Licence No. (Form 20)</label>
+                <input id="prof-licence-20" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label for="prof-licence-21">Drug Licence No. (Form 21)</label>
+                <input id="prof-licence-21" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label for="prof-district">District</label>
+                <input id="prof-district" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label for="prof-state">State</label>
+                <input id="prof-state" class="input" type="text" />
+              </div>
+              <div class="field span-2">
+                <label for="prof-address">Premises Address (English)</label>
+                <input id="prof-address" class="input" type="text" />
+              </div>
+              <div class="field span-2">
+                <label for="prof-address-hi">Premises Address (Hindi)</label>
+                <input id="prof-address-hi" class="input" type="text" lang="hi" />
+              </div>
+              <div class="field">
+                <label for="prof-phone">Phone Number</label>
+                <input id="prof-phone" class="input" type="tel" />
+              </div>
+              <div class="field">
+                <label for="prof-whatsapp">WhatsApp Number (general info only)</label>
+                <input id="prof-whatsapp" class="input" type="tel" />
+              </div>
+              <div class="field span-2">
+                <label for="prof-maps-url">Google Maps URL</label>
+                <input id="prof-maps-url" class="input" type="url" placeholder="https://maps.google.com/?q=..." />
+              </div>
+            </div>
+
+            <h3 class="section-divider">Appointed Registered Pharmacist</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="prof-pharm-name">Pharmacist Name (English)</label>
+                <input id="prof-pharm-name" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label for="prof-pharm-name-hi">Pharmacist Name (Hindi)</label>
+                <input id="prof-pharm-name-hi" class="input" type="text" lang="hi" />
+              </div>
+              <div class="field">
+                <label for="prof-pharm-qual">Qualification (English)</label>
+                <input id="prof-pharm-qual" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label for="prof-pharm-qual-hi">Qualification (Hindi)</label>
+                <input id="prof-pharm-qual-hi" class="input" type="text" lang="hi" />
+              </div>
+              <div class="field">
+                <label for="prof-pharm-reg">UP Pharmacy Council Reg No.</label>
+                <input id="prof-pharm-reg" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label for="prof-pharm-reg-valid">Registration Valid Upto</label>
+                <input id="prof-pharm-reg-valid" class="input" type="text" />
+              </div>
+              <div class="field span-2">
+                <label for="prof-pharm-photo-file">Pharmacist Headshot Photo (Consented)</label>
+                <div class="photo-preview-row">
+                  <img id="prof-photo-preview" class="admin-photo-preview" src="./photos/pharmacist-avatar.svg" alt="Pharmacist headshot preview" />
+                  <div class="photo-upload-controls">
+                    <div class="header-actions-wrap">
+                      <input id="prof-pharm-photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                      <button id="btn-upload-photo" type="button" class="btn btn-secondary btn-sm">Upload &amp; Auto-Resize Photo</button>
+                      <button id="btn-download-resized-photo" type="button" class="btn btn-ghost btn-sm" hidden>Download JPG</button>
+                      <button id="btn-reset-photo" type="button" class="btn btn-ghost btn-sm btn-ghost-danger">Use Default</button>
+                    </div>
+                    <div id="prof-photo-status" class="field-hint">Any JPG, PNG, or WebP photo is automatically cropped to a square 400×400 px JPG (under 100 KB).</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="section-divider">Disclosure Metadata</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="prof-update-freq">Update Frequency</label>
+                <input id="prof-update-freq" class="input" type="text" placeholder="Weekly" />
+              </div>
+              <div class="field">
+                <label for="prof-di-office">Local Drug Inspector Office</label>
+                <input id="prof-di-office" class="input" type="text" />
+              </div>
+              <div class="field span-2">
+                <label class="checkbox-label">
+                  <input id="prof-sample-banner" type="checkbox" />
+                  <span>Show "Sample Demo Data" ribbon on public page</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+              <span class="field-hint">Click <strong>Publish to Live Preview</strong> in the header to push changes to <code>index.html</code>.</span>
+            </div>
+          </form>
+
+          <!-- Live SVG QR Preview -->
+          <aside class="panel-card qr-preview-card">
+            <h3 class="panel-card-title" style="justify-content:center;">Counter Standee QR</h3>
+            <p class="panel-card-sub">Separate from UPI payment QR. High-contrast offline SVG pointing to your permanent custom domain.</p>
+            <div id="admin-qr-container" class="admin-qr-box" aria-label="Live QR code preview"></div>
+            <p id="admin-qr-url" class="admin-qr-url">https://shribalajimedical.in</p>
+            <div id="admin-qr-warning" class="strip-alert err" style="margin:0 0 12px; text-align:left;" hidden>
+              <span>Temporary preview domain detected — do not laminate this QR.</span>
+            </div>
+            <button id="btn-download-qr-svg" type="button" class="btn btn-secondary btn-sm btn-block">Download QR (SVG)</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 5: SUPPLIER KYC (PRIVATE · DEC 10 RULE) -->
+      <section id="panel-kyc" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div>
+              <h2 class="panel-card-title">
+                Supplier / Delivery Agent KYC Register
+                <span class="badge-private">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Private Admin-Only Add-On
+                </span>
+              </h2>
+              <p class="panel-card-sub">Optional Dec 10, 2026 rule record keeping. Stored in a separate private key (<code>up_pharmacy_supplier_kyc_private_v1</code>).</p>
+            </div>
+            <button id="btn-export-kyc-csv" type="button" class="btn btn-secondary btn-sm">Export KYC CSV (Private Backup)</button>
+          </div>
+
+          <div class="kyc-banner" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <div>
+              <strong>Strict Privacy Notice:</strong>
+              Supplier KYC records are <strong>NEVER published to <code>index.html</code></strong> and are <strong>NEVER included in <code>demo.json</code> exports</strong>.
+              Do <strong>NOT</strong> enter raw 12-digit Aadhaar numbers or upload Aadhaar scans — store only masked ID proof references such as <code>DL-UP23-****41</code>, <code>PAN-****9F</code>, or <code>AADHAAR-****8241</code>.
+            </div>
+          </div>
+
+          <form id="kyc-form" autocomplete="off" style="margin-bottom:20px;">
+            <input type="hidden" id="kyc-edit-id" value="" />
+            <div class="form-grid cols-3">
+              <div class="field">
+                <label for="kyc-agent-name">Delivery Agent Name *</label>
+                <input id="kyc-agent-name" class="input" type="text" placeholder="e.g. Rajesh Kumar" required />
+              </div>
+
+              <div class="field">
+                <label for="kyc-firm">Wholesale Firm *</label>
+                <input id="kyc-firm" class="input" type="text" placeholder="e.g. Amroha Pharma Distributors" required />
+              </div>
+
+              <div class="field">
+                <label for="kyc-dl">Firm Drug Licence No. *</label>
+                <input id="kyc-dl" class="input" type="text" placeholder="e.g. UP/AMR/20B/00412" required />
+              </div>
+
+              <div class="field">
+                <label for="kyc-mobile">Mobile Number *</label>
+                <input id="kyc-mobile" class="input" type="tel" placeholder="10-digit mobile" required />
+              </div>
+
+              <div class="field span-2">
+                <label for="kyc-address">Firm / Agent Address</label>
+                <input id="kyc-address" class="input" type="text" placeholder="Street, town, district" />
+              </div>
+
+              <div class="field span-2">
+                <label for="kyc-id-ref">Masked ID Proof Reference *</label>
+                <input id="kyc-id-ref" class="input" type="text" placeholder="e.g. AADHAAR-****8241 or DL-UP23-****41" required />
+                <div id="kyc-aadhaar-warning" class="aadhaar-warn" hidden>
+                  <span>Unmasked 12-digit number detected! Never store raw Aadhaar numbers.</span>
+                  <button id="btn-mask-aadhaar" type="button" class="btn btn-secondary btn-xs">Auto-Mask Now</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="kyc-date">Verification Date</label>
+                <input id="kyc-date" class="input" type="date" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button id="btn-kyc-submit" type="submit" class="btn btn-primary">Save KYC Record</button>
+              <button id="btn-kyc-cancel-edit" type="button" class="btn btn-ghost" hidden>Cancel Edit</button>
+            </div>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Delivery Agent</th>
+                  <th>Wholesale Firm</th>
+                  <th>Firm Drug Licence</th>
+                  <th>Mobile</th>
+                  <th>Address</th>
+                  <th>Masked ID Ref</th>
+                  <th>Verified On</th>
+                  <th class="actions-col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="kyc-table-body">
+                <tr><td colspan="8" class="empty-cell">No private supplier KYC records added yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="admin-footer-bar">
+        Built to match reported UP FSDA disclosure requirements (Circular cited as <span class="compliance-ref">FSDA/OC/2026-27/3208</span>; confirm district-specific expectations with your local Drug Inspector). Never claim government/FSDA approval. Phase 1 runs statically in-browser; Phase 2 connects to Cloudflare D1 + <code>POST /api/publish</code>.
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

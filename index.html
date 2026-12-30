@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B4F4A" />
+    <title>Shri Balaji Medical Store — Public Disclosure &amp; Stock Portal</title>
+    <meta
+      name="description"
+      content="Public pharmacy disclosure page showing drug licence details, registered pharmacist information, and weekly updated medicine availability."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css?v=5" />
+    <script src="./js/qr.js?v=5" defer></script>
+    <script src="./js/app.js?v=5" defer></script>
+  </head>
+  <body class="has-mobile-dock">
+    <!-- Sample Disclosure Demo Ribbon -->
+    <div class="demo-ribbon" role="region" aria-label="Sample disclosure demo notice">
+      <div class="container demo-ribbon-inner">
+        <div class="demo-ribbon-text">
+          <span class="demo-ribbon-dot" id="ribbonDot" aria-hidden="true"></span>
+          <span id="ribbonText" data-i18n="ribbonText">
+            Sample disclosure demo with illustrative stock data — built to match reported UP FSDA requirements.
+          </span>
+          <button
+            type="button"
+            class="btn btn-xs btn-secondary hidden"
+            id="resetPreviewBtn"
+            data-i18n="resetPreview"
+          >
+            Reset to Sample
+          </button>
+        </div>
+        <a href="./admin.html" data-i18n="ribbonAdminLink">Open Admin Demo →</a>
+      </div>
+    </div>
+
+    <!-- Sticky Frosted Site Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-mini" aria-label="Pharmacy disclosure home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.5L4.5 5.6v5.9c0 5 3.2 9.4 7.5 10.9 4.3-1.5 7.5-5.9 7.5-10.9V5.6L12 2.5z"
+                fill="#FFFFFF"
+                fill-opacity="0.16"
+                stroke="#FFFFFF"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path d="M10.5 8h3v3h3v3h-3v3h-3v-3h-3v-3h3V8z" fill="#FFFFFF" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title" id="headerShopName">Shri Balaji Medical Store</span>
+            <span class="brand-subtitle" id="headerDistrict">Hasanpur, Amroha (UP)</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm header-qr-btn"
+            id="headerQrBtn"
+            aria-haspopup="dialog"
+            aria-controls="qrModal"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="btnCounterQrShort">Counter QR</span>
+          </button>
+          <a href="./admin.html" class="btn btn-ghost btn-sm header-qr-btn" data-i18n="headerAdminLink">
+            Admin Demo
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <!-- Hero: Shop Identity + Registered Pharmacist Card -->
+      <section class="hero reveal" aria-label="Pharmacy identity and pharmacist disclosure">
+        <div class="hero-grid">
+          <!-- Left: Shop Identity Card -->
+          <div class="hero-card identity-card">
+            <div class="eyebrow-row">
+              <span class="updated-badge" id="heroUpdatedBadge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span id="heroUpdatedText">Last Updated: —</span>
+              </span>
+            </div>
+
+            <h1 class="shop-title" id="shopName">Shri Balaji Medical Store</h1>
+            <p class="shop-tagline" id="shopTagline" data-i18n="shopTagline">
+              Standalone Retail Chemist &amp; Druggist · Public Stock &amp; Licence Disclosure
+            </p>
+
+            <p class="address-line">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span id="shopAddress">
+                Shop No. 14, Near Subhash Chowk, Main Road Hasanpur, Distt. Amroha, Uttar Pradesh – 244241
+              </span>
+            </p>
+
+            <div class="action-row">
+              <a href="tel:+919837000142" class="btn btn-primary" id="callBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span data-i18n="btnCall">Call Shop</span>
+              </a>
+
+              <a
+                href="https://wa.me/919837000142?text=Hello%2C%20I%20have%20a%20general%20enquiry%20regarding%20the%20pharmacy%20location."
+                class="btn btn-whatsapp"
+                id="whatsappBtn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span data-i18n="btnWhatsapp">WhatsApp Enquiry</span>
+              </a>
+
+              <a
+                href="https://maps.google.com/?q=Hasanpur+Amroha+Uttar+Pradesh"
+                class="btn btn-secondary"
+                id="mapsBtn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6" stroke-linejoin="round" />
+                  <line x1="9" y1="3" x2="9" y2="18" />
+                  <line x1="15" y1="6" x2="15" y2="21" />
+                </svg>
+                <span data-i18n="btnMaps">Google Maps</span>
+              </a>
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="openQrBtn"
+                aria-haspopup="dialog"
+                aria-controls="qrModal"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01" stroke-linecap="round" />
+                </svg>
+                <span data-i18n="btnCounterQr">Counter QR</span>
+              </button>
+            </div>
+
+            <div class="licence-strip" aria-label="Drug licence details">
+              <div class="licence-item">
+                <div class="licence-meta">
+                  <span class="licence-label" data-i18n="lblForm20">Form 20 (Retail)</span>
+                  <span class="licence-value mono-num" id="licForm20">—</span>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="form20"
+                  aria-label="Copy Form 20 licence number"
+                  title="Copy Form 20"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="licence-item">
+                <div class="licence-meta">
+                  <span class="licence-label" data-i18n="lblForm21">Form 21 (Sch. C/C1)</span>
+                  <span class="licence-value mono-num" id="licForm21">—</span>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="form21"
+                  aria-label="Copy Form 21 licence number"
+                  title="Copy Form 21"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="licence-item">
+                <div class="licence-meta">
+                  <span class="licence-label" data-i18n="lblLicenceHolder">Licence Holder</span>
+                  <span class="licence-value" id="licenceHolder">—</span>
+                </div>
+              </div>
+
+              <div class="licence-item">
+                <div class="licence-meta">
+                  <span class="licence-label" data-i18n="lblValidUpto">Valid Upto</span>
+                  <span class="licence-value mono-num" id="licenceValidUpto">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Registered Pharmacist Card -->
+          <aside class="pharmacist-card" aria-label="Registered pharmacist details">
+            <div class="pharmacist-head">
+              <div class="pharmacist-head-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 3l7 3v6c0 5-3.3 8.4-7 10-3.7-1.6-7-5-7-10V6l7-3z" stroke-linejoin="round" />
+                  <path d="M9.5 12.2l1.8 1.8 3.6-3.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span data-i18n="lblPharmacistCard">Registered Pharmacist</span>
+              </div>
+              <span class="pharmacist-head-hi" data-i18n="lblPharmacistHeadHi">पंजीकृत फार्मासिस्ट</span>
+            </div>
+
+            <div class="pharmacist-body">
+              <div class="pharmacist-profile">
+                <img
+                  id="pharmacistPhoto"
+                  class="pharmacist-photo"
+                  src="./photos/pharmacist-avatar.svg"
+                  alt="Registered Pharmacist Portrait"
+                  width="108"
+                  height="108"
+                  loading="eager"
+                />
+                <div class="pharmacist-info">
+                  <h2 class="pharmacist-name" id="pharmacistName">—</h2>
+                  <p class="pharmacist-qual" id="pharmacistQual">—</p>
+                  <span class="pharmacist-role-chip" data-i18n="pharmacistRoleChip">
+                    Appointed Person-in-Charge
+                  </span>
+                </div>
+              </div>
+
+              <div class="reg-box">
+                <div>
+                  <span class="reg-box-label" data-i18n="lblCouncilReg">UP Pharmacy Council Reg. No.</span>
+                  <span class="reg-box-value mono-num" id="pharmacistReg">—</span>
+                  <span class="reg-box-sub" id="pharmacistRegValid">—</span>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="reg"
+                  aria-label="Copy pharmacist registration number"
+                  title="Copy Reg. No."
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="verified-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="12" y1="8" x2="12" y2="12" stroke-linecap="round" />
+                  <circle cx="12" cy="16" r="0.6" fill="currentColor" />
+                </svg>
+                <span id="pharmacistPhotoNote" data-i18n="photoPlaceholderNote">
+                  Sample portrait placeholder — replace with the pharmacist's consented headshot JPG (under 100 KB).
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Counter Display QR Band -->
+      <section class="counter-band" aria-label="Permanent counter display QR code">
+        <div class="counter-left">
+          <div
+            class="qr-mini-box"
+            id="qrMiniBox"
+            role="button"
+            tabindex="0"
+            aria-label="Open full counter disclosure QR standee"
+          ></div>
+          <div class="counter-info">
+            <h2 class="counter-title" data-i18n="counterTitle">
+              Public Disclosure QR — Separate from Payment / UPI QR
+            </h2>
+            <p class="counter-note" data-i18n="counterDesc">
+              Print only your permanent custom domain URL on laminated standees — never temporary .pages.dev preview links.
+            </p>
+            <span class="domain-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18" />
+              </svg>
+              <span id="customDomainChip">https://shribalajimedical.in</span>
+            </span>
+          </div>
+        </div>
+        <div class="counter-actions">
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            id="standeeBtn"
+            aria-haspopup="dialog"
+            aria-controls="qrModal"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9V2h12v7" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span data-i18n="btnPreviewStandee">Preview / Print Standee</span>
+          </button>
+          <a href="./admin.html" class="btn btn-secondary btn-sm" data-i18n="btnOpenAdmin">Open Admin Demo</a>
+        </div>
+      </section>
+
+      <!-- Searchable Medicine Stock Disclosure Section -->
+      <section class="section-block" id="stockSection" aria-labelledby="stockHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="stockHeading" class="section-title" data-i18n="stockTitle">Medicine Stock Disclosure</h2>
+            <p class="section-sub" data-i18n="stockSubtitle">
+              Weekly updated availability · Informational only, not for online ordering
+            </p>
+          </div>
+          <span class="updated-badge" id="stockUpdatedBadge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="stockUpdatedText">Last Updated: —</span>
+          </span>
+        </div>
+
+        <!-- Summary KPI Bar -->
+        <div class="stock-summary-card" aria-label="Stock availability summary">
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-label">
+                <span class="status-dot total" aria-hidden="true"></span>
+                <span data-i18n="statTotal">Total Listed</span>
+              </span>
+              <span class="summary-count mono-num" id="statTotal">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">
+                <span class="status-dot ok" aria-hidden="true"></span>
+                <span data-i18n="statInStock">In Stock</span>
+              </span>
+              <span class="summary-count ok mono-num" id="statInStock">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">
+                <span class="status-dot low" aria-hidden="true"></span>
+                <span data-i18n="statLowStock">Low Stock</span>
+              </span>
+              <span class="summary-count low mono-num" id="statLowStock">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">
+                <span class="status-dot out" aria-hidden="true"></span>
+                <span data-i18n="statOutStock">Out of Stock</span>
+              </span>
+              <span class="summary-count out mono-num" id="statOutStock">0</span>
+            </div>
+          </div>
+          <div class="stock-bar" role="img" aria-label="Stock availability breakdown bar">
+            <div class="seg-ok" id="barOk" style="width: 0%"></div>
+            <div class="seg-low" id="barLow" style="width: 0%"></div>
+            <div class="seg-out" id="barOut" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Elevated Search & Filter Controls -->
+        <div class="controls-panel">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.65" y1="16.65" x2="21" y2="21" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search by brand name, salt / generic, or manufacturer..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search medicines"
+            />
+            <button
+              type="button"
+              id="searchClear"
+              class="search-clear hidden"
+              aria-label="Clear search"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round" />
+                <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round" />
+              </svg>
+            </button>
+            <kbd class="kbd-hint" id="searchKbdHint" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="toolbar-right">
+              <div class="status-pills" role="group" aria-label="Filter by stock status">
+                <button type="button" class="status-pill active" data-status="all" data-i18n="statusAll">
+                  All
+                </button>
+                <button type="button" class="status-pill" data-status="in_stock" data-i18n="statusInStock">
+                  In Stock
+                </button>
+                <button type="button" class="status-pill" data-status="low_stock" data-i18n="statusLowStock">
+                  Low Stock
+                </button>
+                <button type="button" class="status-pill" data-status="out_of_stock" data-i18n="statusOutStock">
+                  Out of Stock
+                </button>
+              </div>
+
+              <select id="sortSelect" class="sort-select" aria-label="Sort medicines">
+                <option value="name-asc" data-i18n="sortNameAsc">Sort: Name (A–Z)</option>
+                <option value="status" data-i18n="sortStatus">Sort: Stock Status</option>
+                <option value="salt-asc" data-i18n="sortSaltAsc">Sort: Salt / Generic</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <span class="count-pill mono-num" id="resultsCount">Loading stock list…</span>
+          </div>
+        </div>
+
+        <!-- Stock Output Container -->
+        <div id="stockContainer" aria-live="polite"></div>
+      </section>
+
+      <!-- Public Info Policy -->
+      <section class="section-block" aria-label="Public disclosure policy">
+        <div class="compliance-grid">
+          <article class="compliance-card warm">
+            <div class="compliance-head">
+              <div class="compliance-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="12" y1="8" x2="12" y2="12" stroke-linecap="round" />
+                  <circle cx="12" cy="16" r="0.6" fill="currentColor" />
+                </svg>
+              </div>
+              <h3 class="compliance-title" data-i18n="compTitle2">Strictly Public Information Policy</h3>
+            </div>
+            <ul class="policy-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="5.7" y1="5.7" x2="18.3" y2="18.3" />
+                </svg>
+                <span data-i18n="policyItem1">No online ordering, checkout cart, or WhatsApp prescription orders.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="5.7" y1="5.7" x2="18.3" y2="18.3" />
+                </svg>
+                <span data-i18n="policyItem2">No medicine product photos or disease-cure claims.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="5.7" y1="5.7" x2="18.3" y2="18.3" />
+                </svg>
+                <span data-i18n="policyItem3">No discount ads or promotions for Schedule H, H1, or X drugs.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="5.7" y1="5.7" x2="18.3" y2="18.3" />
+                </svg>
+                <span data-i18n="policyItem4">No patient names, prescriptions, invoices, or Aadhaar details exposed publicly.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong id="footerShopName">Shri Balaji Medical Store</strong>
+          <span> · </span>
+          <span id="footerDomain" class="mono-num">https://shribalajimedical.in</span>
+          <div data-i18n="footerDisclaimer">
+            Built to match reported UP FSDA disclosure requirements. Confirm final expectations with your District Drug Inspector.
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="./admin.html" data-i18n="btnOpenAdmin">Open Admin Demo</a>
+          <button type="button" class="btn btn-secondary btn-xs" id="footerQrBtn" data-i18n="btnPrintStandeeShort">
+            Counter Standee QR
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Glassmorphic Action Dock -->
+    <nav class="mobile-dock" aria-label="Quick contact actions">
+      <a href="tel:+919837000142" class="dock-item" id="dockCall">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span data-i18n="dockCall">Call</span>
+      </a>
+      <a
+        href="https://wa.me/919837000142?text=Hello%2C%20I%20have%20a%20general%20enquiry%20regarding%20shop%20timings%20%2F%20directions."
+        class="dock-item dock-wa"
+        id="dockWhatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+        <span data-i18n="dockWhatsapp">WhatsApp</span>
+      </a>
+      <a
+        href="https://maps.google.com/?q=Hasanpur+Amroha+Uttar+Pradesh"
+        class="dock-item"
+        id="dockMaps"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6" />
+        </svg>
+        <span data-i18n="dockMaps">Maps</span>
+      </a>
+      <button type="button" class="dock-item" id="dockQr" aria-haspopup="dialog" aria-controls="qrModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01" stroke-linecap="round" />
+        </svg>
+        <span data-i18n="dockQr">QR</span>
+      </button>
+    </nav>
+
+    <!-- Counter Standee QR Modal -->
+    <div
+      class="modal-backdrop"
+      id="qrModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="qrModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal">
+        <div class="modal-head">
+          <h2 class="modal-title" id="qrModalTitle" data-i18n="modalTitle">Printable Counter Standee QR</h2>
+          <button type="button" class="modal-close" id="closeQrModal" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round" />
+              <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="standee-card">
+            <div class="standee-header">
+              <div class="standee-eyebrow" data-i18n="standeeEyebrow">PUBLIC PHARMACY DISCLOSURE</div>
+              <h3 class="standee-shop-name" id="standeeShopName">Shri Balaji Medical Store</h3>
+              <p class="standee-address" id="standeeAddress">—</p>
+            </div>
+            <div class="standee-body">
+              <div class="standee-qr-frame" id="qrStandeeBox"></div>
+              <p class="standee-scan-cta" data-i18n="standeeScanCta">
+                Scan for Licence, Pharmacist &amp; Stock List
+              </p>
+              <p class="standee-scan-hi" data-i18n="standeeScanHi">
+                लाइसेंस, फार्मासिस्ट और दवा स्टॉक सूची के लिए स्कैन करें
+              </p>
+              <div class="standee-domain" id="standeeDomainUrl">https://shribalajimedical.in</div>
+              <div class="standee-warning">
+                NOT FOR PAYMENT / UPI — यह भुगतान QR नहीं है
+              </div>
+              <div class="standee-meta-grid">
+                <div class="standee-meta-cell">
+                  <strong data-i18n="lblForm20Short">Form 20</strong>
+                  <span id="standeeForm20" class="mono-num">—</span>
+                </div>
+                <div class="standee-meta-cell">
+                  <strong data-i18n="lblForm21Short">Form 21</strong>
+                  <span id="standeeForm21" class="mono-num">—</span>
+                </div>
+                <div class="standee-meta-cell">
+                  <strong data-i18n="lblPharmacistShort">Registered Pharmacist</strong>
+                  <span id="standeePharmacist">—</span>
+                </div>
+                <div class="standee-meta-cell">
+                  <strong data-i18n="lblRegShort">UPPC Reg. No.</strong>
+                  <span id="standeeReg" class="mono-num">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="printStandeeBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span data-i18n="btnPrintStandee">Print Standee</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="copyStandeeUrlBtn" data-i18n="btnCopyUrl">
+              Copy Domain URL
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="cancelQrModalBtn" data-i18n="btnClose">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated Print Standee Root (rendered for A4 @media print) -->
+    <div id="printStandeeRoot" class="print-standee-root" aria-hidden="true"></div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

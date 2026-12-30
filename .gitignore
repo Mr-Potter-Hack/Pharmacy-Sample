@@ -1,0 +1,20 @@
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+
+# Secrets & local tooling (never commit real secrets or private data)
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+.wrangler/
+
+# Private exports / backups (never push customer or supplier KYC files)
+PRIVATE-*.csv
+PRIVATE-*.json
+*-kyc*.csv
+*-kyc*.json
