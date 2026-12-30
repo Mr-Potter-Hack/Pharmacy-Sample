@@ -58,3 +58,16 @@ Public page (`index.html`) requires **zero login** and must work smoothly on slo
 6. **Diff-based D1 writes & recovery:** Run batched diff writes (`INSERT`/`UPDATE`/`DELETE` changed rows only) via `db.batch()`, require confirmation before full `replace`, save 1–2 pre-replace snapshots / audit logs, and enable Cloudflare D1 Time Travel backups.
 7. **Public payload hygiene & formula safety:** Consider omitting `ptr` (wholesale purchase price) and optionally `ptc` from public `GET /api/stock` when Hospital Mode is off. Keep formula-injection neutralization on CSV exports (`=`, `+`, `-`, `@`, `\t`, `\r`).
 8. **Edge protection & headers:** Add Cloudflare Pages `_headers` (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, strict `CSP`), protect `admin.html` & `/api/publish` with Cloudflare Access, and always encode only the shop's permanent custom domain on laminated QR standees.
+
+## Two-Role Multi-Tenant Access & Super Admin (Scaffolded for Phase 2)
+- **`shops` control columns** (`migrations/0001_init.sql`): `can_self_edit` (`0`=Managed, `1`=Self-Serve), `is_active` (`1`=Active, `0`=Paused/Unpaid), `access_key_hash` (SHA-256 hex digest of 24-char random CSPRNG key; `NULL` for managed-only), `max_bulk_per_day` (default `2`), `mode` (`retail` / `hospital`).
+- **Built files ready for Phase 2:** `migrations/0001_init.sql`, `_routes.json`, `_headers`, `functions/api/_utils.js`, `functions/api/stock.js`, `functions/api/publish.js`, `functions/api/admin/shops.js`, `super-admin.html`, `js/super-admin.js`.
+- **Super Admin access (no extra domain needed):** Open `https://<project>.pages.dev/super-admin.html` behind free **Cloudflare Access** (email OTP) + encrypted `SUPER_ADMIN_KEY` Cloudflare Secret (generated via `python -c "import secrets; print(secrets.token_urlsafe(32))"`). Never hardcode `SUPER_ADMIN_KEY` or put Super Admin on shopkeepers' custom domain QR standees.
+- **Pharmacist photo upload:** Both `admin.html` and `super-admin.html` auto-resize any JPG/PNG/WebP to `400×400 px` JPEG under `95 KB` via `<canvas>` (supports direct D1 data URL save with no R2 card needed, or **Download JPG** for `/photos/`).
+
+## Status & Next Session Resume Point (Parked Until First Clients)
+- **Current stage:** Phase 1 static sample hosted on GitHub Pages (`https://mr-potter-hack.github.io/Pharmacy-Sample/`) for pitching local stores. **Hold Phase 2 D1 deployment until first real paying clients sign up.**
+- **When resuming tomorrow / on first client:**
+  1. Confirm GitHub Pages is live on `main / (root)` (`.nojekyll` included; all paths use `./`).
+  2. Collect 1st real shop's verified Form 20/21 licences, consented pharmacist photo, and a sanitized Marg/Vyapar/Busy/Tally CSV sample (`Stocks → Current Stock`).
+  3. On Phase 2 launch: run `node`/Wrangler syntax check on `functions/api/*.js`, create D1 DB + apply `migrations/0001_init.sql`, enable **D1 Time Travel**, set `SUPER_ADMIN_KEY` secret, enable **Cloudflare Access** on `/super-admin.html` & `/api/admin/*`, swap `DATA_URL` in `js/app.js` to `/api/stock`, and attach custom domains (never print `.pages.dev` or `.github.io` on laminated standees).

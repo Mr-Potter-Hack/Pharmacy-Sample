@@ -3639,6 +3639,124 @@ table.hospital-table .mfr-cell {
   min-width: 0;
 }
 
+/* Super Admin Control Plane helpers */
+.shop-row-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shop-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  background: var(--teal-50);
+  flex-shrink: 0;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.toggle-chip:hover {
+  border-color: var(--teal-600);
+}
+.toggle-chip.on {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-fg);
+}
+.toggle-chip.off {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--ink-muted);
+}
+.toggle-chip.paused {
+  background: var(--err-bg);
+  border-color: rgba(212, 61, 61, 0.3);
+  color: var(--err-fg);
+}
+.toggle-chip.hospital {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-fg);
+}
+
+.key-display-box {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px dashed var(--teal-600);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--teal-900);
+  letter-spacing: 0.04em;
+  word-break: break-all;
+  text-align: center;
+  margin: 10px 0;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.guide-card {
+  padding: 18px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.guide-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--teal-900);
+}
+.guide-card p,
+.guide-card li {
+  font-size: 0.87rem;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.guide-card ul,
+.guide-card ol {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.mode-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-fg);
+}
+.mode-banner.live {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-fg);
+}
+
 .diff-banner {
   display: flex;
   flex-wrap: wrap;
